@@ -1,0 +1,1 @@
+import{Jm as e}from"./index-NxFNBB8O.js";async function t(){await e(`plugin:process|restart`)}export{t as relaunch};

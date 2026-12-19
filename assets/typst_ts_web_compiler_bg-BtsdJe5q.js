@@ -1,0 +1,1 @@
+var e=`/skryba-app/assets/typst_ts_web_compiler_bg-D2mWRS72.wasm`;export{e as default};

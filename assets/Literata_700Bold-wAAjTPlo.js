@@ -1,0 +1,1 @@
+var e=`/skryba-app/assets/Literata_700Bold-Dd7tYWNG.ttf`;export{e as default};

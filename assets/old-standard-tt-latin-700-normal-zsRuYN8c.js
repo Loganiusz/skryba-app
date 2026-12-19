@@ -1,0 +1,1 @@
+var e=`/skryba-app/assets/old-standard-tt-latin-700-normal-DLkH_MDP.woff2`;export{e as default};

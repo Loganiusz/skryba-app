@@ -1,0 +1,1 @@
+function e(e,t,n){let r=0,i=new Promise((e,i)=>{r=setTimeout(()=>i(n()),t)});return Promise.race([e,i]).finally(()=>clearTimeout(r))}export{e as t};

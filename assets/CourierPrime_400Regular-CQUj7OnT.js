@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-DUjHZjTj.js";var t=e({default:()=>n}),n=`/skryba-app/assets/CourierPrime_400Regular-BpSU6fVE.ttf`;export{t as n,n as t};

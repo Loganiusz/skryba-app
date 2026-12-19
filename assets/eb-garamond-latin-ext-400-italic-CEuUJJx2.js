@@ -1,0 +1,1 @@
+var e=`/skryba-app/assets/eb-garamond-latin-ext-400-italic-V7s3nWfX.woff2`;export{e as default};

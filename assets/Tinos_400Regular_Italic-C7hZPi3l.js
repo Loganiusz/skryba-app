@@ -1,0 +1,1 @@
+var e=`/skryba-app/assets/Tinos_400Regular_Italic-DAwfLd4P.ttf`;export{e as default};

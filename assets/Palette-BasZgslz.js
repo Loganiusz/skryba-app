@@ -1,0 +1,1 @@
+export{n as openPaletteWith}from"./Workspace-DMw8LXt8.js";

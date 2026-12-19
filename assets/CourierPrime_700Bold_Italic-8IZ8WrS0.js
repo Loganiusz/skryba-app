@@ -1,0 +1,1 @@
+var e=`/skryba-app/assets/CourierPrime_700Bold_Italic-B0hq-yrL.ttf`;export{e as default};

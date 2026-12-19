@@ -1,0 +1,1 @@
+var e=`/skryba-app/assets/old-standard-tt-latin-ext-400-normal-CeUx86po.woff2`;export{e as default};

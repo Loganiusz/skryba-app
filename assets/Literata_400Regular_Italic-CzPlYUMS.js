@@ -1,0 +1,1 @@
+var e=`/skryba-app/assets/Literata_400Regular_Italic-dXqhmyU9.ttf`;export{e as default};

@@ -1,0 +1,1 @@
+var e=`/skryba-app/assets/cinzel-latin-400-normal-DnUIPmzd.woff2`;export{e as default};

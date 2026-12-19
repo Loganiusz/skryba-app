@@ -1,0 +1,5 @@
+var e=String.raw`\{\+\+([\s\S]+?)\+\+\}|\{--([\s\S]+?)--\}|\{~~([\s\S]*?)~>([\s\S]*?)~~\}`,t=()=>new RegExp(e,`g`);function n(e){let n=[];for(let r of e.matchAll(t())){let e=r.index??0,t=e+r[0].length;r[1]===void 0?r[2]===void 0?n.push({kind:`sub`,start:e,end:t,text:r[3]??``,to:r[4]??``}):n.push({kind:`del`,start:e,end:t,text:r[2]}):n.push({kind:`ins`,start:e,end:t,text:r[1]})}return n}var r=e=>e.includes(`{++`)||e.includes(`{--`)||e.includes(`{~~`);function i(e,t){return e.kind===`ins`?t?e.text:``:e.kind===`del`?t?``:e.text:t?e.to??``:e.text}function a(e,n){if(!r(e))return e;let i=e=>e.replace(t(),(e,t,r,i,a)=>t===void 0?r===void 0?n?a??``:i??``:n?``:r:n?t:``);return e.split(`
+
+`).flatMap(e=>{if(!r(e))return[e];let t=i(e);return t.trim()?[t]:[]}).join(`
+
+`)}function o(e,t,n){return e.slice(0,t.start)+i(t,n)+e.slice(t.end)}function s(e){let t=0,r=0;for(let i of n(e))i.kind===`ins`?t++:(i.kind===`del`||t++,r++);return{ins:t,del:r}}export{a as i,n,o as r,s as t};
