@@ -1,0 +1,1 @@
+import{Ym as e}from"./index-BpvRE1vE.js";async function t(){await e(`plugin:process|restart`)}export{t as relaunch};
