@@ -1,0 +1,1 @@
+import{dh as e}from"./index-C3dwsqhV.js";async function t(t={}){return typeof t==`object`&&Object.freeze(t),await e(`plugin:dialog|open`,{options:t})}async function n(t={}){return typeof t==`object`&&Object.freeze(t),await e(`plugin:dialog|save`,{options:t})}export{t as open,n as save};

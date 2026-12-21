@@ -1,0 +1,1 @@
+import{dh as e}from"./index-C3dwsqhV.js";import"./image-CMColrs1.js";var t;(function(e){e.Nsis=`nsis`,e.Msi=`msi`,e.Deb=`deb`,e.Rpm=`rpm`,e.AppImage=`appimage`,e.Pacman=`pacman`,e.App=`app`})(t||={});async function n(){return e(`plugin:app|version`)}export{n as getVersion};
