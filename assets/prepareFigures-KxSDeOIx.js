@@ -1,0 +1,1 @@
+import{l as e,t}from"./imageedit-CTMiSfwd.js";import{oi as n}from"./index-BVRRa2Sn.js";async function r(r){for(let i of r)if(!(i.t!==`fig`||i.img))try{let r=await n(i.src,i.doc);i.img=await t(r,i.src,e(i.title).edit)}catch{}}export{r as t};

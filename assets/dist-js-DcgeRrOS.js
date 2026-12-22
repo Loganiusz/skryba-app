@@ -1,0 +1,1 @@
+import{gh as e}from"./index-BVRRa2Sn.js";async function t(){await e(`plugin:process|restart`)}export{t as relaunch};
