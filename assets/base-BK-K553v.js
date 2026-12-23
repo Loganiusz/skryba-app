@@ -1,0 +1,1 @@
+import{F as e,Jn as t,N as n,Xr as r,Zr as i,fh as a,k as o}from"./index-C7MmSYKe.js";function s(){let s=i.getState().project;if(!s||!e(s))return null;let c=n(s);if(c)return c;let l=t(`folder`,a(s,`manuscript`),{title:o,select:!1});return l&&r({inbox:l}),l}export{s as t};
