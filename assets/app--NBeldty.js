@@ -1,0 +1,1 @@
+import{jg as e}from"./index-sdN6xeuc.js";import"./image-CxBX91gG.js";var t;(function(e){e.Nsis=`nsis`,e.Msi=`msi`,e.Deb=`deb`,e.Rpm=`rpm`,e.AppImage=`appimage`,e.Pacman=`pacman`,e.App=`app`})(t||={});async function n(){return e(`plugin:app|version`)}export{n as getVersion};
