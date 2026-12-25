@@ -1,0 +1,1 @@
+import{jg as e}from"./index-BOJLcs9F.js";async function t(){await e(`plugin:process|restart`)}export{t as relaunch};
