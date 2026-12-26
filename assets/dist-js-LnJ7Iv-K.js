@@ -1,0 +1,1 @@
+import{jg as e}from"./index-zztLgPrt.js";async function t(){await e(`plugin:process|restart`)}export{t as relaunch};

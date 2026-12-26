@@ -1,0 +1,1 @@
+import{B as e,K as t,W as n,ar as r,ci as i,fh as a,si as o}from"./index-zztLgPrt.js";function s(){let s=i.getState().project;if(!s||!t(s))return null;let c=n(s);if(c)return c;let l=r(`folder`,a(s,`manuscript`),{title:e,select:!1});return l&&o({inbox:l}),l}export{s as t};
