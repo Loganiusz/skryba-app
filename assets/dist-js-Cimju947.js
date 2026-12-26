@@ -1,0 +1,1 @@
+import{zg as e}from"./index-Dgupa8Oo.js";async function t(){await e(`plugin:process|restart`)}export{t as relaunch};

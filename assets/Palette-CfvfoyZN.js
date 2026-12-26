@@ -1,0 +1,1 @@
+export{n as openPaletteWith}from"./Workspace-CJs4hwo4.js";
