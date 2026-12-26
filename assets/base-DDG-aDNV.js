@@ -1,0 +1,1 @@
+import{B as e,K as t,W as n,cr as r,fi as i,pi as a,yh as o}from"./index-DpoLErz_.js";function s(){let s=a.getState().project;if(!s||!t(s))return null;let c=n(s);if(c)return c;let l=r(`folder`,o(s,`manuscript`),{title:e,select:!1});return l&&i({inbox:l}),l}export{s as t};
