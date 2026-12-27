@@ -1,0 +1,36 @@
+import{Kp as e,L_ as t}from"./index-CC6OkuRW.js";var n=e=>JSON.stringify(e).replace(/</g,`\\u003c`),r=e=>e.replace(/&/g,`&amp;`).replace(/</g,`&lt;`).replace(/>/g,`&gt;`).replace(/"/g,`&quot;`);function i(e,t,i){let a=`<div class="br-bar"><span id="br-count">Uwagi: 0</span><button id="br-show">Lista</button><span class="sp"></span><span style="opacity:.75">Zaznacz fragment, aby dodać uwagę</span><button class="pri" id="br-save">Zapisz uwagi</button></div>
+<div class="br-list" id="br-list"></div>
+<script>
+(function(){
+  var TITLE=${n(t)}, STAMP=${n(i)}, KEY='skryba-uwagi:'+STAMP;
+  var notes=[]; try{notes=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+  var reader=''; try{reader=localStorage.getItem('skryba-czytelnik')||''}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(notes))}catch(e){} render()}
+  function chapterOf(node){var el=node.nodeType===1?node:node.parentElement;while(el&&el!==document.body){var p=el.previousElementSibling;while(p){if(/^H[1-3]$/.test(p.tagName))return p.textContent.trim();p=p.previousElementSibling}el=el.parentElement}return''}
+  function mark(n){var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(t){return t.parentElement.closest('.br-bar,.br-list,script,style,mark.br-hl')?2:1}});var q=n.quote,t;while(t=walker.nextNode()){var i=t.data.indexOf(q);if(i>=0){var r=document.createRange();r.setStart(t,i);r.setEnd(t,i+q.length);var m=document.createElement('mark');m.className='br-hl';m.title=n.note;try{r.surroundContents(m)}catch(e){}return}}}
+  function render(){document.getElementById('br-count').textContent='Uwagi: '+notes.length;var l=document.getElementById('br-list');l.innerHTML='';notes.forEach(function(n,i){var d=document.createElement('div');d.className='it';var b=document.createElement('button');b.className='del';b.textContent='usuń';b.onclick=function(){if(confirm('Usunąć uwagę?')){notes.splice(i,1);save();location.reload()}};var q=document.createElement('q');q.textContent=n.quote.length>120?n.quote.slice(0,120)+'…':n.quote;var p=document.createElement('div');p.textContent=n.note;d.appendChild(b);d.appendChild(q);d.appendChild(p);l.appendChild(d)});if(!notes.length)l.textContent='Brak uwag. Zaznacz fragment tekstu i kliknij „Dodaj uwagę”.'}
+  var btn=document.createElement('button');btn.className='br-add';btn.textContent='Dodaj uwagę';btn.style.display='none';document.body.appendChild(btn);
+  var sel=null;
+  document.addEventListener('selectionchange',function(){var s=window.getSelection();if(!s||s.isCollapsed||!s.toString().trim()||s.anchorNode&&s.anchorNode.parentElement&&s.anchorNode.parentElement.closest('.br-bar,.br-list')){setTimeout(function(){if(!window.getSelection().toString().trim())btn.style.display='none'},200);return}var r=s.getRangeAt(0).getBoundingClientRect();btn.style.left=Math.max(4,r.left+window.scrollX)+'px';btn.style.top=(r.bottom+window.scrollY+6)+'px';btn.style.display='block';sel={quote:s.toString().replace(/\\s+/g,' ').trim(),chapter:chapterOf(s.anchorNode)}});
+  btn.addEventListener('mousedown',function(e){e.preventDefault()});
+  btn.addEventListener('click',function(){if(!sel)return;var t=prompt('Uwaga do fragmentu:\\n„'+(sel.quote.length>80?sel.quote.slice(0,80)+'…':sel.quote)+'”');if(!t||!t.trim())return;var n={quote:sel.quote,note:t.trim(),chapter:sel.chapter,at:new Date().toISOString()};notes.push(n);mark(n);save();btn.style.display='none';window.getSelection().removeAllRanges()});
+  document.getElementById('br-show').onclick=function(){document.getElementById('br-list').classList.toggle('on')};
+  document.getElementById('br-save').onclick=function(){if(!notes.length){alert('Nie ma jeszcze uwag.');return}if(!reader){reader=(prompt('Twoje imię (podpis przy uwagach):')||'').trim()||'Czytelnik';try{localStorage.setItem('skryba-czytelnik',reader)}catch(e){}}var data={kind:'skryba-uwagi',v:1,title:TITLE,stamp:STAMP,reader:reader,notes:notes};var blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=TITLE.replace(/[\\\\/:*?"<>|]+/g,' ').trim()+' - uwagi '+reader+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);alert('Zapisano plik z uwagami. Wyślij go autorowi.')};
+  notes.forEach(mark);render();
+})();
+<\/script>`,o=`<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="skryba-stamp" content="${r(i)}">\n<style>
+  .br-bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;align-items:center;padding:8px 12px;background:#1f2023;color:#e8e8e8;font:14px system-ui,sans-serif;z-index:10;box-shadow:0 -2px 8px #0003}
+  .br-bar button{font:inherit;padding:6px 12px;border:1px solid #555;background:#2d2f33;color:#eee;border-radius:4px;cursor:pointer}
+  .br-bar button.pri{background:#3b82f6;border-color:#3b82f6;color:#fff}
+  .br-bar .sp{flex:1}
+  .br-add{position:absolute;z-index:11;font:13px system-ui,sans-serif;padding:5px 10px;background:#3b82f6;color:#fff;border:0;border-radius:4px;box-shadow:0 2px 6px #0004;cursor:pointer}
+  mark.br-hl{background:#ffe08a;cursor:pointer}
+  .br-list{position:fixed;right:12px;bottom:56px;width:min(360px,92vw);max-height:60vh;overflow:auto;background:#fff;color:#222;border:1px solid #ccc;border-radius:6px;box-shadow:0 4px 18px #0003;font:14px system-ui,sans-serif;padding:8px;display:none;z-index:12}
+  .br-list.on{display:block}
+  .br-list .it{border-bottom:1px solid #eee;padding:6px 2px}
+  .br-list q{display:block;color:#666;font-style:italic;margin-bottom:3px}
+  .br-list .del{float:right;border:0;background:none;color:#c33;cursor:pointer}
+  body{padding-bottom:70px}
+  @media print{.br-bar,.br-list,.br-add{display:none}}
+</style>\n</head>`;return e.replace(`</head>`,o).replace(/<\/body>\s*<\/html>\s*$/,`${a}\n</body>\n</html>\n`)}function a(e){try{let t=JSON.parse(e);if(!t||t.kind!==`skryba-uwagi`||!Array.isArray(t.notes))return null;let n=t.notes.filter(e=>e&&typeof e.quote==`string`&&typeof e.note==`string`&&e.quote.trim()&&e.note.trim()).map(e=>({quote:e.quote,note:e.note,...typeof e.chapter==`string`?{chapter:e.chapter}:{},...typeof e.at==`string`?{at:e.at}:{}}));return{kind:`skryba-uwagi`,v:1,title:String(t.title??``),stamp:String(t.stamp??``),reader:String(t.reader??``).trim()||`Czytelnik`,notes:n}}catch{return null}}function o(n,r){let i=new Map,a=[],o=e=>i.get(e.id)??e.body,s=e=>e.toLowerCase().replace(/\s+/g,` `).trim();for(let c of n.notes){let l=c.chapter?s(c.chapter):``,u=l?[...r].sort((e,n)=>(s(e.title)===l||s(t(o(e)).slice(0,300)).includes(l)?0:1)-(s(n.title)===l||s(t(o(n)).slice(0,300)).includes(l)?0:1)):r,d=null;for(let t of u){let r=e(o(t),c.quote,c.note,n.reader);if(r!==null){i.set(t.id,r),d=t.id;break}}a.push({note:c,doc:d})}return{bodies:i,placed:a}}function s(e,t){let n=[`# Uwagi: ${e.reader}`,``,`Uwagi do fragmentów, których nie ma już w tekście (wersja ${e.stamp}).`,``];for(let r of t)n.push(`> ${r.quote.replace(/\n/g,` `)}`,``,`**${e.reader}:** ${r.note}${r.chapter?` _(${r.chapter})_`:``}`,``);return n.join(`
+`)}export{s as i,a as n,o as r,i as t};
