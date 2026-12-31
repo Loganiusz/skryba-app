@@ -1,0 +1,1 @@
+import{y_ as e}from"./index-DjuFpWB8.js";async function t(){await e(`plugin:process|restart`)}export{t as relaunch};
