@@ -1,0 +1,1 @@
+import{b_ as e}from"./index-Bmx9ZUSd.js";async function t(){await e(`plugin:process|restart`)}export{t as relaunch};
