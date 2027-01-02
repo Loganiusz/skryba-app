@@ -1,0 +1,1 @@
+import{L_ as e}from"./index-CpHCMdm7.js";async function t(){await e(`plugin:process|restart`)}export{t as relaunch};

@@ -1,0 +1,1 @@
+import{bi as e}from"./index-CpHCMdm7.js";function t(t){let n=e.getState().project;return(t?n?.items[t]?.meta.profile:void 0)??n?.profile??`fiction`}function n(t){return e(e=>(t?e.project?.items[t]?.meta.profile:void 0)??e.project?.profile??`fiction`)}export{n,t};

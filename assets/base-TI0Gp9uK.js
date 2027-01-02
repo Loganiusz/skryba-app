@@ -1,0 +1,1 @@
+import{J as e,W as t,X as n,bi as r,mr as i,qh as a,yi as o}from"./index-CpHCMdm7.js";function s(){let s=r.getState().project;if(!s||!n(s))return null;let c=e(s);if(c)return c;let l=i(`folder`,a(s,`manuscript`),{title:t,select:!1});return l&&o({inbox:l}),l}export{s as t};
